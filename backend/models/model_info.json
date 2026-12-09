@@ -1,0 +1,320 @@
+{
+  "classes": [
+    "World",
+    "Sports",
+    "Business",
+    "Sci/Tech"
+  ],
+  "default_model": "tfidf",
+  "models": {
+    "tfidf": {
+      "name": "TF-IDF + logistic regression",
+      "file": "tfidf_logreg.joblib",
+      "test_full_text": {
+        "accuracy": 0.9255,
+        "f1_weighted": 0.9254,
+        "per_class": {
+          "World": {
+            "precision": 0.942,
+            "recall": 0.9147,
+            "f1-score": 0.9282
+          },
+          "Sports": {
+            "precision": 0.9545,
+            "recall": 0.9832,
+            "f1-score": 0.9686
+          },
+          "Business": {
+            "precision": 0.9014,
+            "recall": 0.8995,
+            "f1-score": 0.9004
+          },
+          "Sci/Tech": {
+            "precision": 0.9038,
+            "recall": 0.9047,
+            "f1-score": 0.9043
+          }
+        },
+        "confusion_matrix": [
+          [
+            1738,
+            57,
+            58,
+            47
+          ],
+          [
+            14,
+            1868,
+            14,
+            4
+          ],
+          [
+            47,
+            12,
+            1709,
+            132
+          ],
+          [
+            46,
+            20,
+            115,
+            1719
+          ]
+        ],
+        "confidence_hist": {
+          "counts": [
+            0,
+            0,
+            2,
+            47,
+            140,
+            275,
+            348,
+            434,
+            789,
+            5565
+          ],
+          "edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
+        "accuracy_when_confident_80": 0.9671,
+        "share_confident_80": 0.8361
+      },
+      "test_headline_only": {
+        "accuracy": 0.8783,
+        "f1_weighted": 0.8779,
+        "per_class": {
+          "World": {
+            "precision": 0.9014,
+            "recall": 0.8805,
+            "f1-score": 0.8908
+          },
+          "Sports": {
+            "precision": 0.896,
+            "recall": 0.9479,
+            "f1-score": 0.9212
+          },
+          "Business": {
+            "precision": 0.8549,
+            "recall": 0.8311,
+            "f1-score": 0.8428
+          },
+          "Sci/Tech": {
+            "precision": 0.8596,
+            "recall": 0.8537,
+            "f1-score": 0.8566
+          }
+        },
+        "confusion_matrix": [
+          [
+            1673,
+            85,
+            81,
+            61
+          ],
+          [
+            38,
+            1801,
+            36,
+            25
+          ],
+          [
+            80,
+            62,
+            1579,
+            179
+          ],
+          [
+            65,
+            62,
+            151,
+            1622
+          ]
+        ],
+        "confidence_hist": {
+          "counts": [
+            0,
+            0,
+            8,
+            189,
+            393,
+            520,
+            609,
+            767,
+            1222,
+            3892
+          ],
+          "edges": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ]
+        },
+        "accuracy_when_confident_80": 0.9582,
+        "share_confident_80": 0.6729
+      },
+      "top_terms": {
+        "World": [
+          "afp",
+          "iraq",
+          "arafat",
+          "canadian press",
+          "iran",
+          "iraqi",
+          "darfur",
+          "israel",
+          "afghan",
+          "sudan",
+          "hostage",
+          "troops",
+          "sharon",
+          "un",
+          "nuclear"
+        ],
+        "Sports": [
+          "nba",
+          "coach",
+          "cup",
+          "bryant",
+          "nhl",
+          "sports",
+          "nascar",
+          "players",
+          "baseball",
+          "team",
+          "stadium",
+          "sox",
+          "nfl",
+          "olympic",
+          "league"
+        ],
+        "Business": [
+          "oil",
+          "economy",
+          "dollar",
+          "tax",
+          "enron",
+          "yukos",
+          "profit",
+          "retailers",
+          "economic",
+          "bank",
+          "martha",
+          "treasuries",
+          "stocks",
+          "imf",
+          "insurance"
+        ],
+        "Sci/Tech": [
+          "nasa",
+          "space",
+          "microsoft",
+          "internet",
+          "linux",
+          "software",
+          "ibm",
+          "apple",
+          "scientists",
+          "web",
+          "science",
+          "spam",
+          "reuters",
+          "voip",
+          "online"
+        ]
+      },
+      "hash_features": 1048576
+    }
+  },
+  "original_notebook": {
+    "model": "google/bert_uncased_L-2_H-128_A-2",
+    "epochs": 2,
+    "test_accuracy": 0.9099,
+    "test_f1_weighted": 0.9098,
+    "note": "evaluated on the test set that was also used to pick the best checkpoint"
+  },
+  "examples": [
+    {
+      "text": "Arafat's Health Reported to Have Turned Sharply Worse",
+      "label": "World"
+    },
+    {
+      "text": "Thatcher case twist as list of alleged coup backers vanishes",
+      "label": "World"
+    },
+    {
+      "text": "Prosecutor seeks 8 years in jail for Berlusconi",
+      "label": "World"
+    },
+    {
+      "text": "Discus Champion Thrown Out of Games",
+      "label": "Sports"
+    },
+    {
+      "text": "Lehman relishes chance to halt US slide",
+      "label": "Sports"
+    },
+    {
+      "text": "NBA Game Summary - Portland at Dallas",
+      "label": "Sports"
+    },
+    {
+      "text": "EA Reports Higher Quarterly Profits",
+      "label": "Business"
+    },
+    {
+      "text": "Montie Brewer appointed CEO of Air Canada",
+      "label": "Business"
+    },
+    {
+      "text": "Passenger Revenue Boost for Air France-KLM",
+      "label": "Business"
+    },
+    {
+      "text": "Piracy crackdown yields $2.2 million",
+      "label": "Sci/Tech"
+    },
+    {
+      "text": "HP Joins with JBoss on Server Support",
+      "label": "Sci/Tech"
+    },
+    {
+      "text": "Spammers use sender authentication too, study says",
+      "label": "Sci/Tech"
+    }
+  ],
+  "dataset": {
+    "name": "AG News",
+    "train": 120000,
+    "test": 7600,
+    "per_class_train": {
+      "World": 30000,
+      "Sports": 30000,
+      "Business": 30000,
+      "Sci/Tech": 30000
+    },
+    "source": "Zhang, Zhao & LeCun (2015), AG's corpus of news articles"
+  },
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-12-08 20:21 UTC",
+  "trained_in_seconds": 184
+}
