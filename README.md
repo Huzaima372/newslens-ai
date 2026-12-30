@@ -48,6 +48,18 @@ newslens-ai/
 | Headline accuracy (what users type) never measured | Reported separately |
 | Gradio demo inside the notebook | Deployable web app + API |
 
+### Try an ambiguous headline
+
+Start with “Club signs a new deal”. Compare two longer versions in the batch view.
+
+- “Club signs a new deal with its starting goalkeeper before the final.”
+- “Club signs a new deal to refinance its stadium debt at a lower interest rate.”
+
+Compare the Sports and Business probabilities with the short version. In the
+single-item view, check which terms account for the change. The
+[NewsLens walkthrough](https://aneeqorax.site/work/newslens-ai/) explains what
+those scores tell a reviewer about topic selection.
+
 ## Deploy
 
 ### 1. GitHub
